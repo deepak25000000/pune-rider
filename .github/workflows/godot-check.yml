@@ -1,0 +1,25 @@
+name: Godot validation (Linux)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download pinned Godot 4.5.1 stable
+        shell: bash
+        run: |
+          set -euo pipefail
+          asset=Godot_v4.5.1-stable_linux.x86_64.zip
+          curl --fail --location --retry 3 "https://github.com/godotengine/godot/releases/download/4.5.1-stable/$asset" -o "$RUNNER_TEMP/$asset"
+          unzip -q "$RUNNER_TEMP/$asset" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.5.1-stable_linux.x86_64"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.5.1-stable_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Python, GDScript and smoke tests
+        run: bash tools/check.sh

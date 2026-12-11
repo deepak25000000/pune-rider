@@ -1,0 +1,10 @@
+[
+ {"title":"Morning chai run", "pickup":[0,-64], "drop":[128,-64], "reward":160, "seconds":100},
+ {"title":"FC Road book delivery", "pickup":[-64,0], "drop":[-128,-128], "reward":240, "seconds":125},
+ {"title":"Peths heritage dispatch", "pickup":[64,64], "drop":[192,0], "reward":260, "seconds":125},
+ {"title":"Hinjawadi office rush", "pickup":[-128,-128], "drop":[-192,-192], "reward":300, "seconds":135},
+ {"title":"Koregaon evening parcel", "pickup":[128,-64], "drop":[192,-128], "reward":280, "seconds":110},
+ {"title":"Katraj monsoon supplies", "pickup":[0,128], "drop":[-128,192], "reward":320, "seconds":145},
+ {"title":"Deccan night courier", "pickup":[-64,0], "drop":[64,192], "reward":340, "seconds":150},
+ {"title":"Camp bakery express", "pickup":[128,64], "drop":[0,-128], "reward":360, "seconds":155}
+]
